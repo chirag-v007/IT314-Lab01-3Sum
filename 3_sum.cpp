@@ -1,3 +1,7 @@
+#include <iostream>
+#include <algorithm>
+#include <vector>
+using namespace std;
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
@@ -25,7 +29,7 @@ public:
                         left++;
 
                     // BUG HERE ↓
-                    while (left < right && nums[right] == nums[right - 1])
+                    while (left < right && nums[right] == nums[right + 1])
                         right--;
                 }
                 else if (sum < 0) {
@@ -40,3 +44,20 @@ public:
         return ans;
     }
 };
+int main() {
+    Solution s;
+
+    vector<int> nums = {-2, -1, 1, 1, 3};
+
+    vector<vector<int>> result = s.threeSum(nums);
+
+    for (auto triplet : result) {
+        cout << "[ ";
+        for (int x : triplet) {
+            cout << x << " ";
+        }
+        cout << "]" << endl;
+    }
+
+    return 0;
+}
